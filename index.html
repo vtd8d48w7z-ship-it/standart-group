@@ -1,0 +1,318 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Standart-Group — Ремонт под ключ в Сочи</title>
+<meta name="description" content="Ремонт квартир и домов под ключ в Сочи. Дизайн-проект, черновые и чистовые работы, сдача точно в срок. Сочи, Голенево, 9/28.">
+<style>
+  :root{
+    --dark:#101820; --dark2:#18242e; --accent:#e8b23a; --accent2:#f5c95e;
+    --text:#e9eef2; --muted:#9fb0bd; --card:#1c2a35; --line:#2b3c49;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:'Segoe UI',system-ui,-apple-system,Arial,sans-serif;background:var(--dark);color:var(--text);line-height:1.6}
+  img{max-width:100%;display:block}
+  a{color:inherit;text-decoration:none}
+  .container{max-width:1140px;margin:0 auto;padding:0 20px}
+
+  /* Шапка */
+  header{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(16,24,32,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+  .logo{font-size:22px;font-weight:800;letter-spacing:.5px}
+  .logo span{color:var(--accent)}
+  .menu{display:flex;gap:24px;list-style:none}
+  .menu a{font-size:15px;color:var(--muted);transition:color .2s}
+  .menu a:hover{color:var(--accent)}
+  .nav-phone{font-weight:700;font-size:15px;white-space:nowrap}
+  .burger{display:none;background:none;border:none;color:var(--text);font-size:26px;cursor:pointer}
+
+  /* Герой */
+  .hero{padding:150px 0 90px;background:linear-gradient(135deg,#101820 0%,#1b2a38 55%,#22384a 100%);position:relative;overflow:hidden}
+  .hero::after{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(232,178,58,.18),transparent 70%)}
+  .hero h1{font-size:46px;line-height:1.15;font-weight:800;max-width:640px}
+  .hero h1 em{color:var(--accent);font-style:normal}
+  .hero p{margin:22px 0 34px;font-size:19px;color:var(--muted);max-width:560px}
+  .btn{display:inline-block;background:var(--accent);color:#101820;font-weight:700;padding:15px 34px;border-radius:8px;border:none;font-size:16px;cursor:pointer;transition:transform .15s,background .2s}
+  .btn:hover{background:var(--accent2);transform:translateY(-2px)}
+  .btn-ghost{background:transparent;color:var(--text);border:1px solid var(--line);margin-left:14px}
+  .btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
+  .hero-stats{display:flex;gap:44px;margin-top:56px;flex-wrap:wrap}
+  .stat b{display:block;font-size:30px;color:var(--accent)}
+  .stat span{font-size:14px;color:var(--muted)}
+
+  /* Секции */
+  section{padding:84px 0}
+  .section-title{font-size:34px;font-weight:800;margin-bottom:14px}
+  .section-sub{color:var(--muted);max-width:620px;margin-bottom:48px}
+  .grid{display:grid;gap:22px}
+  .grid-3{grid-template-columns:repeat(3,1fr)}
+  .grid-4{grid-template-columns:repeat(4,1fr)}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:28px;transition:transform .2s,border-color .2s}
+  .card:hover{transform:translateY(-4px);border-color:var(--accent)}
+  .card .icon{font-size:34px;margin-bottom:16px}
+  .card h3{font-size:19px;margin-bottom:10px}
+  .card p{font-size:15px;color:var(--muted)}
+
+  /* Этапы */
+  .steps{counter-reset:step}
+  .step{display:flex;gap:20px;padding:22px 0;border-bottom:1px solid var(--line)}
+  .step:last-child{border-bottom:none}
+  .step-num{counter-increment:step;flex:0 0 46px;height:46px;border-radius:50%;background:var(--card);border:1px solid var(--accent);color:var(--accent);display:flex;align-items:center;justify-content:center;font-weight:800}
+  .step-num::before{content:counter(step)}
+  .step h3{font-size:18px;margin-bottom:4px}
+  .step p{color:var(--muted);font-size:15px}
+
+  /* Калькулятор */
+  .calc{background:var(--dark2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .calc-form{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;max-width:640px}
+  .calc-form label{display:block
+
+
+nt-size:14px;color:var(--muted);margin-bottom:6px}
+  .calc-form input,.calc-form select{width:100%;padding:13px 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:15px}
+  .calc-result{margin-top:26px;background:var(--card);border:1px solid var(--accent);border-radius:12px;padding:22px;text-align:center}
+  .calc-result b{font-size:28px;color:var(--accent)}
+  .calc-note{font-size:13px;color:var(--muted);margin-top:8px}
+
+  /* Галерея */
+  .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .ph{aspect-ratio:4/3;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:15px;color:var(--muted);background:linear-gradient(135deg,#22303c,#2c4052);border:1px solid var(--line)}
+
+  /* Отзывы */
+  .review{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px}
+  .review p{font-size:15px;color:var(--muted);margin-bottom:14px}
+  .review b{font-size:15px}
+  .review span{display:block;font-size:13px;color:var(--muted)}
+
+  /* Форма заявки */
+  .contact{background:linear-gradient(135deg,#1b2a38,#101820)}
+  .contact-wrap{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+  .form{max-width:520px;display:grid;gap:14px}
+  .form input,.form textarea{width:100%;padding:14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:15px;font-family:inherit}
+  .form textarea{min-height:110px;resize:vertical}
+  .form-ok{display:none;background:rgba(232,178,58,.12);border:1px solid var(--accent);border-radius:10px;padding:16px;margin-top:14px;color:var(--accent2)}
+  .contact-info{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:28px}
+  .contact-info h3{font-size:19px;margin-bottom:18px}
+  .contact-row{display:flex;gap:12px;align-items:flex-start;margin-bottom:16px;font-size:15px}
+  .contact-row .ic{flex:0 0 22px;text-align:center}
+  .contact-row a:hover{color:var(--accent)}
+  .contact-row span{color:var(--muted);display:block;font-size:13px}
+
+  footer{padding:34px 0;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+  .foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+  max-width:860px{
+    .menu,.nav-phone{display:none}
+    .burger{display:block}
+    .menu.open{display:flex;position:absolute;top:68px;left:0;right:0;flex-direction:column;background:var(--dark2);padding:18px 20px;gap:16px;border-bottom:1px solid var(--line)}
+    .hero h1{font-size:32px}
+    .grid-3,.grid-4,.gallery{grid-template-columns:1fr 1fr}
+    .calc-form{grid-template-columns:1fr}
+    .contact-wrap{grid-template-columns:1fr}
+  }
+  max-width:560px{
+    .grid-3,.grid-4,.gallery{grid-template-columns:1fr}
+    .hero{padding:120px 0 60px}
+    section{padding:60px 0}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <a href="#" class="logo">Standart<span>-Group</span></a>
+    <ul class="menu" id="menu">
+      <li><a href="#services">Услуги</a></li>
+      <li><a href="#steps">Как работаем</a></li>
+      <li><a href="#calc">Расчёт стоимости</a></li>
+      <li><a href="#works">Наши работы</a></li>
+      <li><a href="#reviews">Отзывы</a></li>
+      <li><a href="#contact">Контакты</a></li>
+    </ul>
+    <a href="tel:+79528799957" class="nav-phone">+7 (952) 879-99-57</a>
+    <button class="burger" id="burger" aria-label="Меню">☰</button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container">
+    <h1>Ремонт под ключ в Сочи — <em>сдаём точно в срок</em> и с фиксированной сметой</h1>
+    <p>Дизайн-проект, черновые и чистовые работы, мебель и техника. Один договор, одна смета, один ответственный — без доплат «по ходу».</p>
+    <a href="#contact" class="btn">Бесплатный замер</a>
+    <a href="#calc" class="btn btn-ghost">Рассчитать стоимость</a>
+    <div class="hero-stats">
+      <div class="stat"><b>от 10 лет</b><span>опыт команды</span></div>
+      <div class="stat"><b>150+</b><span>сданных объектов</span></div>
+      <div class="stat"><b>2 года</b><span>гарантия на работы</span></div>
+
+
+<div class="stat"><b>0 ₽</b><span>замер и смета</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="container">
+    <h2 class="section-title">Что мы делаем</h2>
+    <p class="section-sub">Полный цикл ремонта: от дизайн-проекта до уборки и расстановки мебели. Работаем с квартирами, домами и коммерческими помещениями в Сочи и пригороде.</p>
+    <div class="grid grid-3">
+      <div class="card"><div class="icon">📐</div><h3>Дизайн-проект</h3><p>Планировка, 3D-визуализация, спецификация материалов и мебели. Проект согласуем до начала работ.</p></div>
+      <div class="card"><div class="icon">🔨</div><h3>Черновой ремонт</h3><p>Демонтаж, электрика, сантехника, выравнивание стен и полов, стяжка. Все работы по ГОСТ и СНиП.</p></div>
+      <div class="card"><div class="icon">🛋</div><h3>Чистовая отделка</h3><p>Покраска, поклейка обоев, укладка плитки и ламината, установка дверей и потолков.</p></div>
+      <div class="card"><div class="icon">🛁</div><h3>Ремонт санузлов</h3><p>Полный цикл: гидроизоляция, плитка, сантехника, тёплый пол. Отдельный договор и смета.</p></div>
+      <div class="card"><div class="icon">🏠</div><h3>Ремонт квартир под ключ</h3><p>Квартира сдаётся готовой к жизни: мебель, свет, техника, клининг. Заезжайте и живите.</p></div>
+      <div class="card"><div class="icon">🏢</div><h3>Коммерческие помещения</h3><p>Офисы, кафе, салоны красоты. Работаем по графику заказчика, ночью и в выходные — без остановки бизнеса.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="steps" style="padding-top:0">
+  <div class="container">
+    <h2 class="section-title">Как проходит работа</h2>
+    <p class="section-sub">Прозрачный процесс: вы всегда знаете, что происходит на объекте и сколько это стоит.</p>
+    <div class="steps">
+      <div class="step"><div class="step-num"></div><div><h3>Бесплатный замер</h3><p>Приезжаем, снимаем размеры, обсуждаем задачу и пожелания. Без обязательств.</p></div></div>
+      <div class="step"><div class="step-num"></div><div><h3>Смета и договор</h3><p>Фиксируем объёмы, стоимость и сроки. Смета не меняется без вашего согласия.</p></div></div>
+      <div class="step"><div class="step-num"></div><div><h3>Дизайн-проект</h3><p>Планировка и 3D-визуализация. Согласовываем каждую деталь до покупки материалов.</p></div></div>
+      <div class="step"><div class="step-num"></div><div><h3>Ремонтные работы</h3><p>Черновой и чистовой этапы под контролем прораба. Фотоотчёт в мессенджер каждый день.</p></div></div>
+      <div class="step"><div class="step-num"></div><div><h3>Сдача и гарантия</h3><p>Приёмка по чек-листу, уборка, акт. Гарантия на работы — 2 года.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="calc" class="calc">
+  <div class="container">
+    <h2 class="section-title">Предварительный расчёт</h2>
+    <p class="section-sub">Укажите параметры объекта — получим ориентировочную стоимость. Точную смету составим после замера, бесплатно.</p>
+    <form class="calc-form" id="calcForm">
+      <div>
+        <label for="area">Площадь, м²</label>
+        <input type="number" id="area" min="10" max="1000" value="60" required>
+      </div>
+      <div>
+        <label for="type">Тип объекта</label>
+        <select id="type">
+          <option value="apartment">Квартира</option>
+          <option value="house">Дом</option>
+          <option value="commercial">Коммерческое помещение</option>
+        </select>
+      </div>
+      <div>
+        <label for="level">Уровень ремонта</label>
+        <select id="level">
+          <option value="cosmetic">Косметический</option>
+          <option value="standard" selected>Стандарт (под ключ)</option>
+          <option value="premium">Премиум с дизайн-проектом</option>
+        </select>
+      </div>
+      <div>
+        <label for="phone">Телефон для сметы</label>
+        <input type="tel" id="phone" placeholder="+7 (___) ___-__-__" required>
+      </div>
+    </form>
+    <div class="calc-result" id="calcResult" style="display:none">
+      Ориентировочно: <b id="calcSum"></b> ₽
+      <div class="calc-note">Предварительная оценка. Итоговая
+
+
+смета — после бесплатного замера.</div>
+    </div>
+    <div style="margin-top:26px">
+      <button class="btn" id="calcBtn">Рассчитать</button>
+    </div>
+  </div>
+</section>
+
+<section id="works">
+  <div class="container">
+    <h2 class="section-title">Наши работы</h2>
+    <p class="section-sub">Здесь будут фотографии сданных объектов. Добавьте фото своих работ в галерею — это главный продавец.</p>
+    <div class="gallery">
+      <div class="ph">Фото: гостиная, 78 м²</div>
+      <div class="ph">Фото: кухня-столовая</div>
+      <div class="ph">Фото: ванная комната</div>
+      <div class="ph">Фото: спальня</div>
+      <div class="ph">Фото: прихожая</div>
+      <div class="ph">Фото: дом в Адлере</div>
+    </div>
+  </div>
+</section>
+
+<section id="reviews" style="padding-top:0">
+  <div class="container">
+    <h2 class="section-title">Отзывы клиентов</h2>
+    <p class="section-sub">Публикуйте реальные отзывы после сдачи объектов — так они работают лучше всего.</p>
+    <div class="grid grid-3">
+      <div class="review"><p>«Сделали ремонт в двушке за 2,5 месяца. Смета не выросла ни на рубль, прораб всегда на связи».</p><b>Анна К.</b><span>Квартира, Центральный район</span></div>
+      <div class="review"><p>«Ремонтировали офис — работали ночами, утром всё было готово. Рекомендую как подрядчика».</p><b>Игорь В.</b><span>Офис, Мазулка</span></div>
+      <div class="review"><p>«Понравился дизайн-проект: всё показали в 3D до начала работ. Ничего не переделывали».</p><b>Марина С.</b><span>Квартира, Академгородок</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="container">
+    <h2 class="section-title">Закажите бесплатный замер</h2>
+    <p class="section-sub">Оставьте заявку — перезвоним в течение 15 минут в рабочее время и согласуем удобное время выезда.</p>
+    <div class="contact-wrap">
+      <form class="form" id="leadForm">
+        <input type="text" name="name" placeholder="Ваше имя" required>
+        <input type="tel" name="phone" placeholder="Телефон" required>
+        <textarea name="msg" placeholder="Что нужно сделать? (например: ремонт квартиры 65 м² под ключ)"></textarea>
+        <a href="https://wa.me/79528799957?text=Здравствуйте!%20Хочу%20записаться%20на%20замер" class="btn" style="text-decoration:none">Отправить заявку в WhatsApp</a>
+        <div class="form-ok" id="formOk">Спасибо! Заявка принята — мы свяжемся с вами в ближайшее время.</div>
+      </form>
+      <div class="contact-info">
+        <h3>Контакты</h3>
+        <div class="contact-row"><div class="ic">📞</div><div><a href="tel:+79528799957"><b>+7 (952) 879-99-57</b></a><span>Звоните — ответим на вопросы и запишем на замер</span></div></div>
+        <div class="contact-row"><div class="ic">✉️</div><div><a href="mailto:standard-group@inbox.ru"><b>standard-group@inbox.ru</b></a><span>Пишите на почту — отвечаем в течение рабочего дня</span></div></div>
+        <div class="contact-row"><div class="ic">📍</div><div><b>г. Сочи, Голенево, 9/28</b><span>Офис — по предварительной договорённости</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container foot">
+    <div>© 2026 Standart-Group · Ремонт под ключ в Сочи</div>
+    <div>г. Сочи, Голенево, 9/28 · <a href="tel:+79528799957">+7 (952) 879-99-57</a> · <a href="mailto:standard-group@inbox.ru">standard-group@inbox.ru</a></div>
+  </div>
+</footer>
+
+<script>
+  // Мобильное меню
+  const burger = document.getElementById('burger');
+  const menu = document.getElementById('menu');
+  burger.addEventListener('click', () => menu.classList.toggle('open'));
+  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => menu.classList.remove('open')));
+
+  // Калькулятор: ориентировочная цена за м² по уровню ремонта
+  const rates = { cosmetic: 9000, standard: 16000, premium: 28000 };
+  const typeCoef = { apartment: 1, house: 1.15, commercial: 1.1 };
+  document.getElementById('calcBtn').addEventListener('click', () => {
+    const area = parseFloat(document.getElementById('area').value);
+    const level = document.getElementById('level').value;
+    const type = document.getElementById('type').value;
+    if (!area || area < 10) { alert
+
+
+('Укажите площадь от 10 м²'); return; }
+    const sum = Math.round(area * rates[level] * typeCoef[type] / 1000) * 1000;
+    document.getElementById('calcSum').textContent = sum.toLocaleString('ru-RU');
+    document.getElementById('calcResult').style.display = 'block';
+  });
+
+  // Форма заявки (демо: на реальном сайте здесь отправка на сервер или в Telegram-бот)
+  document.getElementById('leadForm').addEventListener('submit', e => {
+    e.preventDefault();
+    document.getElementById('formOk').style.display = 'block';
+    e.target.reset();
+  });
+</script>
+
+</body>
+</html>;fo
