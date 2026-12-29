@@ -107,6 +107,8 @@
   .form input,.form textarea{width:100%;padding:14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:15px;font-family:inherit}
   .form textarea{min-height:110px;resize:vertical}
   .form-ok{display:none;background:rgba(232,178,58,.12);border:1px solid var(--accent);border-radius:10px;padding:16px;margin-top:14px;color:var(--accent2)}
+  .form-err{background:rgba(220,80,80,.12);border-color:#dc5050;color:#ff9b9b}
+  .form-err a{color:var(--accent);text-decoration:underline}
   .contact-info{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:28px}
   .contact-info h3{font-size:19px;margin-bottom:18px}
   .contact-row{display:flex;gap:12px;align-items:flex-start;margin-bottom:16px;font-size:15px}
@@ -339,9 +341,14 @@
         <input type="text" name="name" placeholder="Ваше имя" required>
         <input type="tel" name="phone" placeholder="Телефон" required>
         <textarea name="msg" placeholder="Что нужно сделать? (например: ремонт квартиры 65 м² под ключ)"></textarea>
-        <button type="submit" class="btn">Отправить заявку</button>
+        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+        <input type="hidden" name="_subject" value="Новая заявка с сайта Standart-Group">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="false">
+        <button type="submit" class="btn" id="leadSubmit">Отправить заявку</button>
         <a href="https://wa.me/79528799957?text=Здравствуйте!%20Хочу%20записаться%20на%20замер" class="btn btn-ghost" style="text-align:center">Написать в WhatsApp</a>
         <div class="form-ok" id="formOk">Спасибо! Заявка принята — мы свяжемся с вами в ближайшее время.</div>
+        <div class="form-ok form-err" id="formErr">Не удалось отправить заявку. Позвоните нам: <a href="tel:+79528799957">+7 (952) 879-99-57</a> или напишите в WhatsApp.</div>
       </form>
       <div class="contact-info">
         <h3>Контакты</h3>
@@ -393,12 +400,45 @@
     calcSum();
   });
 
-  // Форма заявки (демо: на реальном сайте здесь отправка на сервер или в Telegram-бот)
-  document.getElementById('leadForm').addEventListener('submit', e => {
+  // Форма заявки: отправка на почту через FormSubmit (formsubmit.co)
+  const leadForm = document.getElementById('leadForm');
+  const leadSubmit = document.getElementById('leadSubmit');
+  leadForm.addEventListener('submit', e => {
     e.preventDefault();
-    document.getElementById('formOk').style.display = 'block';
-    if (typeof ym === 'function') ym(116290681, 'reachGoal', 'goal_form');
-    e.target.reset();
+    if (leadForm.elements['_honey'].value) return;
+    const ok = document.getElementById('formOk');
+    const err = document.getElementById('formErr');
+    ok.style.display = 'none';
+    err.style.display = 'none';
+    leadSubmit.disabled = true;
+    leadSubmit.textContent = 'Отправляем...';
+    fetch('https://formsubmit.co/ajax/standard-group@inbox.ru', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({
+        name: leadForm.elements['name'].value,
+        phone: leadForm.elements['phone'].value,
+        msg: leadForm.elements['msg'].value,
+        _subject: 'Новая заявка с сайта Standart-Group',
+        _template: 'table',
+        _captcha: 'false'
+      })
+    })
+      .then(r => r.json())
+      .then(res => {
+        if (res && (res.success === 'true' || res.success === true)) {
+          ok.style.display = 'block';
+          if (typeof ym === 'function') ym(116290681, 'reachGoal', 'goal_form');
+          leadForm.reset();
+        } else {
+          err.style.display = 'block';
+        }
+      })
+      .catch(() => { err.style.display = 'block'; })
+      .finally(() => {
+        leadSubmit.disabled = false;
+        leadSubmit.textContent = 'Отправить заявку';
+      });
   });
 </script>
 
