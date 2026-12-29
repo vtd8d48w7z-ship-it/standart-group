@@ -342,9 +342,6 @@
         <input type="tel" name="phone" placeholder="Телефон" required>
         <textarea name="msg" placeholder="Что нужно сделать? (например: ремонт квартиры 65 м² под ключ)"></textarea>
         <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
-        <input type="hidden" name="_subject" value="Новая заявка с сайта Standart-Group">
-        <input type="hidden" name="_template" value="table">
-        <input type="hidden" name="_captcha" value="false">
         <button type="submit" class="btn" id="leadSubmit">Отправить заявку</button>
         <a href="https://wa.me/79528799957?text=Здравствуйте!%20Хочу%20записаться%20на%20замер" class="btn btn-ghost" style="text-align:center">Написать в WhatsApp</a>
         <div class="form-ok" id="formOk">Спасибо! Заявка принята — мы свяжемся с вами в ближайшее время.</div>
@@ -400,9 +397,12 @@
     calcSum();
   });
 
-  // Форма заявки: отправка на почту через FormSubmit (formsubmit.co)
+  // Форма заявки: отправка заявок в Telegram-бот
+  const TG_TOKEN = '9057869508:AAFxdPgib5bcoZdWu7f2iErSOECQkpuNkpA';
+  const TG_CHAT = '7378239433';
   const leadForm = document.getElementById('leadForm');
   const leadSubmit = document.getElementById('leadSubmit');
+  const esc = s => String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
   leadForm.addEventListener('submit', e => {
     e.preventDefault();
     if (leadForm.elements['_honey'].value) return;
@@ -410,23 +410,20 @@
     const err = document.getElementById('formErr');
     ok.style.display = 'none';
     err.style.display = 'none';
+    const name = leadForm.elements['name'].value.trim();
+    const phone = leadForm.elements['phone'].value.trim();
+    const msg = leadForm.elements['msg'].value.trim();
+    const text = '🏠 <b>Новая заявка с сайта</b>\n\n👤 Имя: ' + esc(name) + '\n📞 Телефон: ' + esc(phone) + (msg ? '\n📝 Задача: ' + esc(msg) : '') + '\n🌐 standart-group-remont.online';
     leadSubmit.disabled = true;
     leadSubmit.textContent = 'Отправляем...';
-    fetch('https://formsubmit.co/ajax/standard-group@inbox.ru', {
+    fetch('https://api.telegram.org/bot' + TG_TOKEN + '/sendMessage', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify({
-        name: leadForm.elements['name'].value,
-        phone: leadForm.elements['phone'].value,
-        msg: leadForm.elements['msg'].value,
-        _subject: 'Новая заявка с сайта Standart-Group',
-        _template: 'table',
-        _captcha: 'false'
-      })
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ chat_id: TG_CHAT, text: text, parse_mode: 'HTML', disable_web_page_preview: true })
     })
       .then(r => r.json())
       .then(res => {
-        if (res && (res.success === 'true' || res.success === true)) {
+        if (res && res.ok) {
           ok.style.display = 'block';
           if (typeof ym === 'function') ym(116290681, 'reachGoal', 'goal_form');
           leadForm.reset();
@@ -439,8 +436,7 @@
         leadSubmit.disabled = false;
         leadSubmit.textContent = 'Отправить заявку';
       });
-  });
-</script>
+  });</script>
 
 <script type="application/ld+json">
 {
